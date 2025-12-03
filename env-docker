@@ -1,0 +1,13 @@
+# General
+NODE_ENV=development
+
+# DB
+DB_HOST=postgres
+DB_PORT=5432
+DB_NAME=dppapp
+DB_USER=postgres
+DB_PASS=postgres
+
+# External API
+BASE_URL_API_METEO=https://api.open-meteo.com
+CRON_SCHEDULE=*/15 * * * *

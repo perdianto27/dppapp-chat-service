@@ -1,0 +1,87 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Weather API",
+    "version": "1.0.0",
+    "description": "API untuk data cuaca"
+  },
+  "paths": {
+    "/weather/current": {
+      "get": {
+        "summary": "Get current weather data",
+        "tags": ["Weather"],
+        "responses": {
+          "200": {
+            "description": "Berhasil mengambil data cuaca saat ini",
+            "content": {
+              "application/json": {
+                "example": {
+                  "responseCode": 200,
+                  "responseDesc": "Berhasil mengambil data",
+                  "data": {
+                    "id": 123,
+                    "city": "Jakarta",
+                    "temperature": 30.5,
+                    "weather_desc": "Temperature forecast at 2025-01-01T10:00",
+                    "collected_at": "2025-01-01T10:00:00.000Z"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Data belum tersedia"
+          }
+        }
+      }
+    },
+    "/weather/history": {
+      "get": {
+        "summary": "Get weather historical data",
+        "tags": ["Weather"],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "schema": { "type": "integer" },
+            "description": "Page number (default: 1)"
+          },
+          {
+            "in": "query",
+            "name": "size",
+            "schema": { "type": "integer" },
+            "description": "Page size (default: 10)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Berhasil mengambil history cuaca",
+            "content": {
+              "application/json": {
+                "example": {
+                  "responseCode": 200,
+                  "responseDesc": "Berhasil mengambil data",
+                  "pagination": {
+                    "page": 1,
+                    "size": 10,
+                    "total_data": 100,
+                    "total_pages": 10
+                  },
+                  "data": [
+                    {
+                      "id": 123,
+                      "city": "Jakarta",
+                      "temperature": 30.5,
+                      "weather_desc": "Temperature forecast at 2025-01-01T10:00",
+                      "collected_at": "2025-01-01T10:00:00.000Z"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

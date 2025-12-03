@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: dppapp
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  dppapp-chat-service:
+    build: .
+    container_name: dppapp-chat-service
+    env_file:
+      - env-docker
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+    command: ["sh", "-c", "sleep 10 && npm run start"]
+    restart: always
+
+volumes:
+  pgdata:
